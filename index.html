@@ -1,233 +1,83 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5eee9">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Светлая студия красоты — прототип</title>
-<style>
-:root{--bg:#f7f2ef;--paper:#fffdfb;--pink:#d9b8bd;--pink2:#ead5d6;--gold:#b89a61;--ink:#403b39;--muted:#837a76;--line:#eee4df;--green:#718675}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
-.app{max-width:1120px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px 1fr;background:var(--paper);box-shadow:0 12px 50px #5a44301a}
-aside{background:#f4e9e7;padding:28px 18px;border-right:1px solid var(--line)}
-.brand{font-family:Georgia,serif;font-size:23px;line-height:1.15;color:#5a4846;margin-bottom:6px}.sub{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
-nav{display:grid;gap:7px;margin-top:35px}nav button{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:12px;color:#625956}nav button.active,nav button:hover{background:#fffaf8;color:#684e50}
-main{padding:30px 34px 90px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.top h1{font:30px Georgia,serif;margin:5px 0}.avatar{border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:#fff}
-.hero{background:linear-gradient(120deg,#f1dfdd,#f8eee8 62%,#e9dfd1);border-radius:20px;padding:28px 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;overflow:hidden}
-.hero h2{font:30px Georgia,serif;margin:0 0 8px;max-width:420px}.hero p{color:#665b57;max-width:430px;margin:0 0 18px}.hero-mark{font:italic 48px Georgia;color:#b89a6170;padding:0 18px}
-.primary{border:0;background:#9f777b;color:white;padding:11px 18px;border-radius:24px}.secondary{border:1px solid var(--pink);background:#fffaf8;color:#75585b;padding:10px 16px;border-radius:24px}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h2{font:23px Georgia,serif;margin:0}.muted{color:var(--muted);font-size:13px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile,.panel,.service{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.tile strong{display:block;font:22px Georgia,serif;margin:7px 0}.tile span{font-size:13px;color:var(--muted)}
-.categories{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.chip{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:20px;color:#716663}.chip.active{background:#ead5d6;border-color:#ead5d6;color:#60494b}
-.services{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.service{display:flex;justify-content:space-between;gap:12px;align-items:center}.service h3{font-size:15px;margin:0 0 4px}.price{white-space:nowrap;font-weight:600;color:#89696d}
-.booking{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;color:var(--ink)}
-.notice{background:#f8f0ed;border-radius:12px;padding:13px;color:#725e5a;font-size:13px;margin:14px 0}
-.table{width:100%;border-collapse:collapse}.table td,.table th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}.table th{color:var(--muted);font-weight:500}
-.hidden{display:none!important}.success{color:var(--green);font-weight:600}.footer-note{font-size:12px;color:var(--muted);margin-top:24px}
-.mobile-nav{display:none}
-@media(max-width:760px){.app{display:block}aside{display:none}main{padding:22px 16px 95px}.top h1{font-size:25px}.hero{padding:22px}.hero h2{font-size:25px}.hero-mark{display:none}.tiles{grid-template-columns:1fr 1fr}.services{grid-template-columns:1fr}.booking{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffdfb;border-top:1px solid var(--line);justify-content:space-around;padding:9px 4px;z-index:5}.mobile-nav button{border:0;background:none;color:#766a66;font-size:11px}.mobile-nav button span{display:block;font-size:18px}.mobile-nav button.active{color:#986f75}}
-@media(min-width:761px){.mobile-nav{display:none}}
-</style>
-</head>
-<body>
-<div class="app">
-<aside>
-  <div class="brand">Светлая студия<br>красоты</div><div class="sub">beauty studio</div>
-  <nav id="sideNav">
-    <button class="active" data-page="home">Главная</button>
-    <button data-page="catalog">Услуги и цены</button>
-    <button data-page="booking">Онлайн-запись</button>
-    <button data-page="client">Кабинет клиента</button>
-    <button data-page="master">Кабинет мастера</button>
-    <button data-page="owner">Кабинет владельца</button>
-    <button data-page="requests">Заявки на запись</button>
-  </nav>
-  <p class="footer-note">Москва · ₽<br>Пн–Сб, 11:00–21:00<br>Воскресенье — выходной<br><br>Версия 0.2 · прототип</p>
-</aside>
-<main>
-<header class="top"><div><div class="eyebrow">пространство заботы о себе</div><h1 id="pageTitle">Добро пожаловать</h1></div><div class="avatar">♡ <span class="muted">Мой кабинет</span></div></header>
-
-<section id="home" class="page">
-  <div class="hero"><div><div class="eyebrow">ваша красота — в заботливых руках</div><h2>Время уделить внимание себе</h2><p>Выберите услугу, мастера и удобное время. Мы позаботимся об остальном.</p><button class="primary" onclick="showPage('booking')">Записаться онлайн</button></div><div class="hero-mark">Beauty<br>is care</div></div>
-  <div class="section-head"><h2>Студия в цифрах</h2><span class="muted">Демонстрационный прототип</span></div>
-  <div class="tiles">
-    <div class="tile"><span>Категории услуг</span><strong>4</strong><span>Волосы · ресницы · ногти · косметология</span></div>
-    <div class="tile"><span>График студии</span><strong>11–21</strong><span>Понедельник — суббота</span></div>
-    <div class="tile"><span>Предоплата</span><strong>10–20%</strong><span>В зависимости от статуса клиента</span></div>
-  </div>
-  <div class="section-head"><h2>Популярные направления</h2><button class="secondary" onclick="showPage('catalog')">Весь прайс</button></div>
-  <div class="tiles">
-    <div class="tile">✧ <strong>Восстановление волос</strong><span>Уход и реконструкция</span></div>
-    <div class="tile">✧ <strong>Наращивание ресниц</strong><span>Классика и объёмы</span></div>
-    <div class="tile">✧ <strong>Маникюр</strong><span>Уход и моделирование</span></div>
-  </div>
-</section>
-
-<section id="catalog" class="page hidden">
-  <div class="muted">Утверждённый текстовый прайс проекта · цены в рублях</div>
-  <div class="categories" id="categoryButtons"></div>
-  <div class="services" id="serviceList"></div>
-  <div class="notice">Окончательная стоимость отдельных услуг «от» уточняется мастером после консультации. Для наращивания волос цена указана за прядь, если не указано иное.</div>
-</section>
-
-<section id="booking" class="page hidden">
-  <div class="panel">
-    <div class="booking">
-      <div>
-        <div class="field"><label>Услуга</label><select id="bookService"></select></div>
-        <div class="field"><label>Мастер</label><select id="bookMaster"><option>Светлана</option><option>Мастер 2</option><option>Мастер 3</option></select></div>
-        <div class="field"><label>Дата</label><input id="bookDate" type="date"></div>
-        <div class="field"><label>Время</label><select id="bookTime"><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
-      </div>
-      <div>
-        <div class="field"><label>Ваше имя</label><input id="bookName" placeholder="Имя"></div>
-        <div class="field"><label>Номер телефона</label><input id="bookPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" value="+7 " placeholder="+7 999 123-45-67"></div>
-        <div class="notice">Предварительный расчёт предоплаты: новый клиент — 20%; постоянный клиент после 3 завершённых визитов — 10%. Точная сумма рассчитывается по правилам проекта после скидок, бонусов и сертификатов.</div>
-        <button class="primary" onclick="createBooking()">Отправить запрос на запись</button>
-        <p id="bookingResult" class="muted"></p>
-      </div>
-    </div>
-  </div>
-  <div class="notice">Демонстрационный режим: заявка сохранится в браузере на этом устройстве и появится в разделе «Заявки на запись». Она не отправляется мастеру и не подтверждает реальную запись.</div>
-</section>
-
-<section id="client" class="page hidden">
-  <div class="tiles">
-    <div class="tile"><span>Мои записи</span><strong>—</strong><span>После подключения базы данных здесь появятся записи</span></div>
-    <div class="tile"><span>Бонусный баланс</span><strong>—</strong><span>Будет отображаться после подключения программы лояльности</span></div>
-  </div>
-  <div class="section-head"><h2>Возможности кабинета</h2></div>
-  <div class="panel"><p>История услуг и предпочтений · любимые мастера · просмотр свободных дат · повторная запись только после подтверждения клиента.</p><p class="muted">Вход по номеру телефона и одноразовому SMS-коду будет подключён на следующем техническом этапе.</p></div>
-</section>
-
-<section id="master" class="page hidden">
-  <div class="section-head"><h2>Рабочее пространство мастера</h2></div>
-  <div class="tiles">
-    <div class="tile"><span>Моё расписание</span><strong>Сегодня</strong><span>Записи и рабочие интервалы</span></div>
-    <div class="tile"><span>Мои финансы</span><strong>Закрытый доступ</strong><span>Только собственные финансовые данные</span></div>
-    <div class="tile"><span>Материалы</span><strong>Склад / свои</strong><span>Раздельный учёт источника материалов</span></div>
-  </div>
-  <div class="notice">Права доступа должны проверяться сервером при каждом запросе. В прототипе авторизация и разграничение данных ещё не реализованы.</div>
-</section>
-
-<section id="requests" class="page hidden">
-  <div class="section-head"><h2>Заявки на запись</h2><span class="muted">Сохранены на этом устройстве</span></div>
-  <div class="panel"><div id="requestList" class="muted">Пока заявок нет.</div></div>
-  <div class="notice">Заявки хранятся локально в браузере. Для общей работы клиентов, мастеров и владельца потребуется серверная база данных.</div>
-</section>
-<section id="owner" class="page hidden">
-  <div class="tiles">
-    <div class="tile"><span>Записи студии</span><strong>Все мастера</strong><span>Единое расписание и управление</span></div>
-    <div class="tile"><span>Финансы</span><strong>Полный обзор</strong><span>Платежи, возвраты, аренда и отчёты</span></div>
-    <div class="tile"><span>Управление</span><strong>Полный контроль</strong><span>Пользователи, роли, услуги и настройки</span></div>
-  </div>
-  <div class="section-head"><h2>Контрольные правила проекта</h2></div>
-  <div class="panel">
-    <table class="table"><tr><th>Параметр</th><th>Настройка</th></tr>
-      <tr><td>Рабочие дни</td><td>Пн–Сб, 11:00–21:00</td></tr>
-      <tr><td>Выходной по умолчанию</td><td>Воскресенье</td></tr>
-      <tr><td>Перерыв</td><td>20 минут</td></tr>
-      <tr><td>Буфер между записями</td><td>15 минут на мастера</td></tr>
-      <tr><td>Новая бронь без оплаты</td><td>30 минут</td></tr>
-      <tr><td>Напоминание</td><td>За 24 часа</td></tr>
-    </table>
-  </div>
-</section>
-</main>
-<div class="mobile-nav">
-  <button class="active" data-page="home"><span>⌂</span>Главная</button>
-  <button data-page="catalog"><span>✧</span>Услуги</button>
-  <button data-page="booking"><span>＋</span>Запись</button>
-  <button data-page="client"><span>♡</span>Кабинет</button>
-</div>
-</div>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9e1d7"><title>Светлая студия красоты</title><link rel="manifest" href="manifest.webmanifest"><style>
+:root{--bg:#f4f0ea;--card:#fffdfa;--ink:#38332f;--muted:#847b73;--line:#e7ded4;--accent:#8d7768;--pink:#ead2d1;--gold:#b99a69}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:760px;margin:auto;padding-bottom:80px}.top{position:sticky;top:0;background:#eee7de;padding:18px;border-bottom:1px solid var(--line);z-index:2}.brand{font:23px Georgia,serif}.sub,.muted,small{color:var(--muted)}.toprow,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.role{padding:9px;border-radius:20px;border:1px solid var(--line);background:#fff}.content{padding:16px}.screen{display:none}.screen.active{display:block}.h{font:24px Georgia,serif}.card,.hero,.tile{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px}.hero{background:linear-gradient(120deg,#eee5da,#f5e8e7);padding:20px}.hero h2{font:26px Georgia,serif;margin:0 0 6px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{text-align:left;min-height:90px;color:var(--ink)}.tile b{display:block;margin:7px 0}.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:white}.secondary{background:#eee7df;color:var(--ink)}input,select,textarea{width:100%;padding:12px;border:1px solid #ddd2c7;border-radius:11px;background:white;color:var(--ink)}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fffdfaf2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px}.tabsin{max-width:760px;width:100%;display:grid;grid-template-columns:repeat(5,1fr)}.tab{border:0;background:transparent;padding:6px 2px;color:var(--muted);font-size:11px}.tab.active{background:#f1e9e1;border-radius:12px;color:var(--ink)}.tab span{display:block;font-size:19px}.hide{display:none!important}.service{display:flex;justify-content:space-between;gap:10px;align-items:center}.notice{background:#f7f0e7;border:1px solid #eadbc7;border-radius:12px;padding:11px;font-size:12px;color:#766653}.price{font-weight:bold;color:#705b4b}.status{font-size:11px;background:#f1e9e1;padding:4px 8px;border-radius:20px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:11px;padding:7px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.empty{text-align:center;padding:20px;color:var(--muted)}@media(min-width:600px){.content{padding:24px}}
+.card small{display:block;margin-top:8px}.card .field{min-width:0}.card input[type=number]{min-width:0}.mini{font-size:12px;padding:8px;border:1px solid var(--line);border-radius:9px;margin:5px 0}.danger{color:#8b3f3f}
+</style></head><body><div class="app">
+<header class="top"><div class="toprow"><div><div class="brand">Светлая студия красоты</div><div class="sub">Запись · забота · красота</div></div><select id="role" class="role"><option value="client">Клиент</option><option value="master">Мастер</option><option value="owner">Владелец</option></select></div></header>
+<main class="content">
+<section class="screen active" id="home"><div class="hero"><h2>Добро пожаловать</h2><div class="muted">Всё для вашей красоты — в одном месте.</div></div><div class="grid"><button class="tile" data-go="catalog">✧<b>Услуги</b><small>Четыре категории</small></button><button class="tile" data-go="booking">＋<b>Онлайн-запись</b><small>Выбрать услугу и время</small></button><button class="tile" data-go="calendar">▦<b>Календарь</b><small>Расписание студии</small></button><button class="tile" data-go="account">◯<b>Кабинет</b><small>Клиент / мастер / владелец</small></button></div><div class="card"><b>Ближайшая запись</b><div id="next" class="muted">Записей пока нет.</div></div><div class="notice">Это бесплатный демонстрационный прототип. Данные хранятся только в этом браузере на этом устройстве.</div></section>
+<section class="screen" id="catalog"><h1 class="h">Каталог услуг</h1><p class="muted">Выберите категорию.</p><div id="cats" class="grid"><button class="tile" data-cat="Волосы">✧<b>Волосы</b><small>Уход, реконструкция, наращивание</small></button><button class="tile" data-cat="Ресницы">✧<b>Ресницы</b><small>Классика, объёмы, коррекция</small></button><button class="tile" data-cat="Ногти">✧<b>Ногти</b><small>Маникюр и моделирование</small></button><button class="tile" data-cat="Косметология">✧<b>Косметология</b><small>Уход и аппаратные процедуры</small></button></div><div id="detail" class="hide"><div class="row"><h2 id="catTitle" class="h"></h2><button class="btn secondary" id="back">Назад</button></div><div id="services"></div></div></section>
+<section class="screen" id="booking"><h1 class="h">Онлайн-запись</h1><div class="card"><div class="field"><label>Категория</label><select id="bc"><option value="">Выберите</option><option>Волосы</option><option>Ресницы</option><option>Ногти</option><option>Косметология</option></select></div><div class="field"><label>Услуга</label><select id="bs"><option value="">Сначала категория</option></select></div><div class="field"><label>Мастер</label><select id="bm"><option>Мастер студии</option></select></div><div class="two"><div class="field"><label>Дата</label><input id="bd" type="date"></div><div class="field"><label>Время</label><select id="bt"><option value="">Выберите дату</option></select></div></div><div class="field"><label>Имя</label><input id="bn" placeholder="Имя и фамилия"></div><div class="field"><label>Телефон</label><input id="bp" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"></div><div class="field"><label>Комментарий</label><textarea id="note"></textarea></div><div class="row"><span id="cost" class="muted">Стоимость: —</span><b id="deposit">Предоплата: —</b></div><p class="notice">Расчёт предоплаты 20% для нового клиента. Реальное списание денег не подключено.</p><button id="submit" class="btn" style="width:100%">Отправить заявку</button><p id="msg" class="notice hide"></p></div></section>
+<section class="screen" id="calendar"><h1 class="h">Календарь студии</h1><div class="card"><b>График студии</b><p class="muted" id="scheduleSummary">График задаётся владельцем в настройках. Перерыв 20 минут, буфер между записями 15 минут.</p><div class="field"><label>Дата</label><input type="date" id="cd"></div><div id="calList"></div></div></section>
+<section class="screen" id="account"><h1 class="h" id="accTitle">Кабинет клиента</h1><div id="client"><div class="card"><b>Мои записи</b><div id="clientList" class="muted">Записей пока нет.</div><div class="field"><label>Телефон для тестового запроса</label><input id="clientRequestPhone" placeholder="+7..."></div><div class="field"><label>Запись</label><select id="clientRequestBooking"></select></div><div class="field"><label>Запрос</label><select id="clientRequestType"><option>Перенос</option><option>Отмена</option></select></div><div class="field"><label>Желаемая дата / комментарий</label><input id="clientRequestText"></div><button id="clientRequestSend" class="btn secondary">Отправить запрос владельцу</button></div><div class="card"><b>Бонусный баланс</b><h2 id="bonus">0</h2><small>Начисление 5% после завершённой услуги и оплаты.</small></div><div class="card"><b>Возможности кабинета</b><p class="muted">История услуг и предпочтений · любимые мастера · свободные даты · повторная запись только после подтверждения клиента.</p></div><div class="notice">Авторизация по телефону и SMS будет подключаться на серверном этапе.</div></div><div id="master" class="hide"><div class="card"><b>Моё расписание и записи</b><div id="masterList"></div></div><div class="card"><b>Мои доходы</b><strong id="income">0 ₽</strong><p class="muted">Показываются только тестовые данные текущего браузера.</p></div><div class="card"><b>Материалы</b><p class="muted">Учёт собственных материалов и материалов студии предусмотрен как следующий модуль.</p></div></div><div id="owner" class="hide"><div class="card"><b>Заявки на запись</b><div id="ownerList"></div></div><div class="card"><b>Сводка студии</b><p>Заявок: <b id="count">0</b></p><p>Сумма: <b id="total">0 ₽</b></p></div><div class="card"><b>Настройки графика студии</b><p class="muted">Выберите выходные дни. Изменения применяются к календарю и онлайн-записи.</p><div id="daySettings" class="field"></div><div class="two"><div class="field"><label>Начало работы</label><input id="openTime" type="time" value="11:00"></div><div class="field"><label>Окончание работы</label><input id="closeTime" type="time" value="21:00"></div></div><button id="saveSchedule" class="btn">Сохранить график</button><p id="scheduleMsg" class="notice hide"></p></div><div class="card"><b>Настройки и тестовые данные</b><p class="muted">До 10 мастеров · права доступа · услуги и цены · финансы · склад. Эти модули пока не реализованы полностью.</p><button id="clear" class="btn secondary">Очистить тестовые данные</button></div><div class="card"><b>Управление мастерами (до 10)</b><div class="two"><div class="field"><label>Имя мастера</label><input id="newMaster" placeholder="Имя мастера"></div><div class="field"><label>Статус</label><select id="masterStatus"><option>Ожидает подключения</option><option>Активен</option><option>Заблокирован</option></select></div></div><button id="addMaster" class="btn">Добавить мастера</button><div id="mastersList"></div><small>Это локальный список. Приглашение, отдельный вход и блокировка на сервере ещё не подключены.</small></div>
+<div class="card"><b>Настройка услуг и цен</b><div class="field"><label>Услуга</label><select id="editService"></select></div><div class="two"><div class="field"><label>Новая цена, ₽</label><input id="editPrice" type="number" min="0"></div><div class="field"><label>Длительность, мин.</label><input id="editDuration" type="number" min="0"></div></div><button id="saveService" class="btn">Сохранить для новых записей</button><div id="serviceMsg" class="notice hide"></div><small>Согласованная цена уже созданной записи сохраняется в самой записи.</small></div>
+<div class="card"><b>Платежи и возвраты (демо-учёт)</b><div class="field"><label>Запись</label><select id="payBooking"></select></div><div class="two"><div class="field"><label>Сумма, ₽</label><input id="payAmount" type="number" min="0"></div><div class="field"><label>Способ</label><select id="payMethod"><option>Наличные</option><option>Карта в студии</option><option>Онлайн (демо)</option><option>Перевод (демо)</option></select></div></div><button id="addPayment" class="btn">Зафиксировать оплату</button><div class="two"><div class="field"><label>Запись для возврата</label><select id="refundBooking"></select></div><div class="field"><label>Сумма возврата, ₽</label><input id="refundAmount" type="number" min="0"></div></div><button id="addRefund" class="btn secondary">Зафиксировать возврат (демо)</button><div class="field"><label>История операций</label><div id="paymentsList"></div></div><small>Запись операции не списывает и не возвращает реальные деньги.</small></div>
+<div class="card"><b>Бонусы и сертификаты</b><div class="two"><div class="field"><label>Телефон клиента</label><input id="bonusPhone" placeholder="+7..."></div><div class="field"><label>Бонусы (+ / −)</label><input id="bonusDelta" type="number"></div></div><button id="adjustBonus" class="btn secondary">Изменить тестовый баланс</button><div class="two"><div class="field"><label>Номинал сертификата, ₽</label><input id="certAmount" type="number" min="1"></div><div class="field"><label>Код сертификата</label><input id="certCode" placeholder="Например, SV-001"></div></div><button id="addCert" class="btn">Создать сертификат</button><div id="certList"></div><small>Сертификаты и бонусы хранятся только на этом устройстве; реальное погашение не подключено.</small></div>
+<div class="card"><b>Склад и расход материалов</b><div class="two"><div class="field"><label>Материал</label><input id="matName" placeholder="Название"></div><div class="field"><label>Количество</label><input id="matQty" type="number" min="0" step="0.01"></div></div><div class="two"><div class="field"><label>Ед. измерения</label><input id="matUnit" placeholder="шт / мл / г"></div><div class="field"><label>Стоимость единицы, ₽</label><input id="matCost" type="number" min="0"></div></div><button id="addMaterial" class="btn">Добавить / пополнить</button><div class="field"><label>Списание</label><select id="useMaterial"></select></div><div class="two"><div class="field"><label>Количество расхода</label><input id="useQty" type="number" min="0.01" step="0.01"></div><div class="field"><label>Источник</label><select id="useSource"><option>Склад студии</option><option>Собственные материалы мастера</option></select></div></div><button id="useMat" class="btn secondary">Зафиксировать расход</button><div id="stockList"></div></div>
+<div class="card"><b>Запросы клиента на отмену / перенос</b><div class="field"><label>Запись</label><select id="requestBooking"></select></div><div class="field"><label>Тип запроса</label><select id="requestType"><option>Перенос</option><option>Отмена</option></select></div><div class="field"><label>Комментарий / желаемая дата</label><input id="requestText"></div><button id="addRequest" class="btn secondary">Создать тестовый запрос</button><div id="requestsList"></div><small>Клиент не отменяет и не переносит запись самостоятельно: решение фиксируется владельцем.</small></div>
+<div class="card"><b>Клиентские заметки</b><div class="field"><label>Клиент (телефон)</label><input id="notePhone" placeholder="+7..."></div><div class="field"><label>Заметка / предпочтения</label><textarea id="clientNote"></textarea></div><button id="saveNote" class="btn secondary">Сохранить заметку</button><div id="notesList"></div></div>
+<div class="card"><b>Отчёты и параметры студии</b><p>Записей: <b id="reportBookings">0</b> · Зафиксировано оплат: <b id="reportPaid">0 ₽</b> · Расход склада: <b id="reportStock">0 ₽</b></p><div class="two"><div class="field"><label>Перерыв, мин.</label><input id="breakSetting" type="number" min="0"></div><div class="field"><label>Буфер, мин.</label><input id="bufferSetting" type="number" min="0"></div></div><div class="field"><label>Ожидание между мастерами, мин.</label><input id="waitSetting" type="number" min="0"></div><button id="saveSettings" class="btn secondary">Сохранить параметры</button><button id="exportData" class="btn secondary">Экспортировать данные JSON</button></div>
+<div class="card"><b>Что требует серверной интеграции</b><p class="muted">SMS-коды и безопасная авторизация; отдельные аккаунты и серверные права; синхронизация между устройствами; онлайн-эквайринг и реальные возвраты; уведомления и напоминания за 24 часа; юридически корректная фискализация; резервное копирование и журнал безопасности.</p></div></div></section>
+</main><nav class="tabs"><div class="tabsin"><button class="tab active" data-tab="home"><span>⌂</span>Главная</button><button class="tab" data-tab="catalog"><span>✧</span>Услуги</button><button class="tab" data-tab="booking"><span>＋</span>Запись</button><button class="tab" data-tab="calendar"><span>▦</span>Календарь</button><button class="tab" data-tab="account"><span>◯</span>Кабинет</button></div></nav></div>
 <script>
-const data=[
-["Волосы","Холодное восстановление","4 000 / 6 000 ₽"],["Волосы","Ботокс","6 000 / 8 000 ₽"],["Волосы","Кератин","7 000 / 9 000 ₽"],["Волосы","Нанопластика","8 500 / 11 000 ₽"],["Волосы","Глубокая реконструкция","5 500 / 7 500 ₽"],["Волосы","Пилинг кожи головы","2 000 ₽"],["Волосы","Экспресс-уход","2 500 ₽"],["Волосы","Коррекция длины","1 000 ₽"],["Наращивание волос","Капсульное наращивание","100 ₽ / прядь"],["Наращивание волос","Коррекция","130 ₽ / прядь"],["Наращивание волос","Снятие","30 ₽ / прядь"],["Наращивание волос","Перекапсуляция","35 ₽ / прядь"],["Наращивание волос","Распутывание волос","от 2 500 ₽"],["Наращивание волос","Подбор волос","Бесплатно при предоплате"],["Наращивание волос","Отдельная консультация","500 ₽"],["Ресницы","Наращивание 1D","3 500 ₽"],["Ресницы","Наращивание 2D","4 500 ₽"],["Ресницы","Наращивание 3D","5 500 ₽"],["Ресницы","Эффекты","+500 ₽"],["Ресницы","Коррекция","от 2 800 ₽"],["Ресницы","Снятие","900 ₽"],["Ногти","Маникюр без покрытия","2 000 ₽"],["Ногти","Маникюр с гель-лаком","3 000 ₽"],["Ногти","Укрепление","3 800 ₽"],["Ногти","Наращивание ногтей","5 500 ₽"],["Ногти","Коррекция ногтей","4 500 ₽"],["Ногти","Дизайн 10 ногтей","от 500 ₽"],["Ногти","Снятие покрытия","700 ₽"],["Ногти","Мужской маникюр","2 200 ₽"],["Косметология","Альгинатная маска","1 800 ₽"],["Косметология","Кислородная маска","1 500 ₽"],["Косметология","Комплексный уход","4 500 ₽"],["Косметология","Поверхностный пилинг","от 3 800 ₽"],["Косметология","Ультразвуковая чистка","4 000 ₽"],["Косметология","Микротоки","4 500 ₽"],["Косметология","RF-лифтинг","6 000 ₽"],["Косметология","Geneo","8 500 ₽"]
-];
-let active="Все";
-function renderCatalog(){
- const cats=["Все",...new Set(data.map(x=>x[0]))];
- document.getElementById("categoryButtons").innerHTML=cats.map(c=>`<button class="chip ${c===active?'active':''}" onclick="active='${c}';renderCatalog()">${c}</button>`).join("");
- const rows=data.filter(x=>active==="Все"||x[0]===active);
- document.getElementById("serviceList").innerHTML=rows.map(x=>`<div class="service"><div><h3>${x[1]}</h3><span class="muted">${x[0]}</span></div><div class="price">${x[2]}</div></div>`).join("");
- document.getElementById("bookService").innerHTML=data.map(x=>`<option>${x[1]} — ${x[2]}</option>`).join("");
-}
-function showPage(p){
- document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
- document.getElementById(p).classList.remove("hidden");
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
- const titles={home:"Добро пожаловать",catalog:"Услуги и цены",booking:"Онлайн-запись",client:"Кабинет клиента",master:"Кабинет мастера",owner:"Кабинет владельца",requests:"Заявки на запись"};
- document.getElementById("pageTitle").textContent=titles[p];
- window.scrollTo({top:0,behavior:"smooth"});
-}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function getRequests(){try{return JSON.parse(localStorage.getItem("svet_requests")||"[]")}catch(e){return []}}
-function saveRequests(items){localStorage.setItem("svet_requests",JSON.stringify(items))}
-function renderRequests(){
- const items=getRequests(), target=document.getElementById("requestList");
- if(!items.length){target.textContent="Пока заявок нет.";return;}
- target.innerHTML=items.slice().reverse().map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${r.name}</strong> · ${r.phone}<br><span class="muted">${r.service}<br>${r.date} в ${r.time} · ${r.master}<br>Статус: ${r.status}</span><div style="margin-top:8px"><button class="secondary" onclick="setStatus('${r.id}','На рассмотрении')">На рассмотрении</button> <button class="secondary" onclick="setStatus('${r.id}','Подтверждена')">Подтвердить</button> <button class="secondary" onclick="setStatus('${r.id}','Отклонена')">Отклонить</button></div></div>`).join("");
-}
-function setStatus(id,status){const items=getRequests();const item=items.find(x=>x.id===id);if(item){item.status=status;saveRequests(items);renderRequests();}}
-const phoneInput=document.getElementById("bookPhone");
-function formatRussianPhone(value){
- let digits=String(value||"").replace(/\D/g,"");
- if(digits.startsWith("7")||digits.startsWith("8")) digits=digits.slice(1);
- digits=digits.slice(0,10);
- let result="+7";
- if(digits.length>0) result+=" "+digits.slice(0,3);
- if(digits.length>3) result+=" "+digits.slice(3,6);
- if(digits.length>6) result+="-"+digits.slice(6,8);
- if(digits.length>8) result+="-"+digits.slice(8,10);
- return result;
-}
-phoneInput.addEventListener("focus",()=>{
- if(!phoneInput.value) phoneInput.value="+7 ";
- if(phoneInput.setSelectionRange) phoneInput.setSelectionRange(phoneInput.value.length,phoneInput.value.length);
-});
-phoneInput.addEventListener("keydown",(event)=>{
- const start=phoneInput.selectionStart||0;
- const end=phoneInput.selectionEnd||0;
- if((event.key==="Backspace"||event.key==="Delete") && start<=3 && end<=3){
-  event.preventDefault();
-  if(phoneInput.setSelectionRange) phoneInput.setSelectionRange(3,3);
- }
-});
-phoneInput.addEventListener("input",()=>{
- const digits=phoneInput.value.replace(/\D/g,"");
- phoneInput.value=formatRussianPhone(digits);
- if(phoneInput.setSelectionRange) phoneInput.setSelectionRange(phoneInput.value.length,phoneInput.value.length);
-});
-phoneInput.addEventListener("blur",()=>{
- if(phoneInput.value.replace(/\D/g,"")==="7") phoneInput.value="";
-});
-function createBooking(){
- const name=document.getElementById("bookName").value.trim(), phone=document.getElementById("bookPhone").value.trim(), date=document.getElementById("bookDate").value;
- const service=document.getElementById("bookService").value, master=document.getElementById("bookMaster").value, time=document.getElementById("bookTime").value;
- const out=document.getElementById("bookingResult");
- if(!name||!phone||!date){out.textContent="Заполните имя, телефон и дату.";return;}
- const phoneDigits=phone.replace(/\D/g,"");
- if(phoneDigits.length!==11||!phoneDigits.startsWith("7")){out.textContent="Введите корректный номер: +7 и 10 цифр.";return;}
- const normalizedPhone="+"+phoneDigits;
- const d=new Date(date+"T12:00:00");
- if(d.getDay()===0){out.textContent="Воскресенье — выходной. Выберите другой день.";return;}
- const today=new Date();today.setHours(0,0,0,0);
- if(d<today){out.textContent="Нельзя выбрать дату в прошлом.";return;}
- const items=getRequests();
- items.push({id:String(Date.now()),name,phone:normalizedPhone,date,service,master,time,status:"Новая заявка"});
- saveRequests(items);
- out.innerHTML='<span class="success">Заявка сохранена в демонстрационном прототипе.</span> Откройте раздел «Заявки на запись», чтобы увидеть её.';
- document.getElementById("bookName").value="";document.getElementById("bookPhone").value="";
-}
-renderCatalog();renderRequests();
-</script>
-<script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
-}
-</script>
-</body></html>
+const S=[
+['Волосы','Холодное восстановление — короткие',4000,60],['Волосы','Холодное восстановление — длинные',6000,90],['Волосы','Ботокс — короткие',6000,90],['Волосы','Ботокс — длинные',8000,120],['Волосы','Кератин — короткие',7000,120],['Волосы','Кератин — длинные',9000,150],['Волосы','Нанопластика — короткие',8500,150],['Волосы','Нанопластика — длинные',11000,180],['Волосы','Глубокая реконструкция — короткие',5500,90],['Волосы','Глубокая реконструкция — длинные',7500,120],['Волосы','Пилинг кожи головы',2000,45],['Волосы','Экспресс-уход',2500,45],['Волосы','Коррекция длины',1000,30],['Волосы','Капсульное наращивание — за прядь',100,1],['Волосы','Коррекция наращивания — за прядь',130,1],['Волосы','Снятие наращивания — за прядь',30,1],['Волосы','Перекапсуляция — за прядь',35,1],['Волосы','Распутывание',2500,60],['Волосы','Подбор волос при предоплате',0,30],['Волосы','Консультация',500,30],
+['Ресницы','Классическое наращивание 1D',3500,120],['Ресницы','Наращивание 2D',4500,150],['Ресницы','Наращивание 3D',5500,180],['Ресницы','Эффекты — доплата',500,0],['Ресницы','Коррекция',2800,90],['Ресницы','Снятие',900,30],
+['Ногти','Маникюр без покрытия',2000,90],['Ногти','Маникюр с гель-лаком',3000,120],['Ногти','Укрепление',3800,150],['Ногти','Наращивание ногтей',5500,210],['Ногти','Коррекция ногтей',4500,165],['Ногти','Дизайн — от',500,0],['Ногти','Снятие',700,30],['Ногти','Мужской маникюр',2200,90],
+['Косметология','Альгинатная маска',1800,45],['Косметология','Кислородная маска',1500,45],['Косметология','Комплексный уход',4500,60],['Косметология','Поверхностный пилинг — от',3800,45],['Косметология','Ультразвуковая чистка',4000,60],['Косметология','Микротоки',4500,60],['Косметология','RF-лифтинг',6000,60],['Косметология','Geneo',8500,90]];
+const KEY='svetlaya_demo_v3';let db=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('svetlaya_demo_v2')||'{"items":[],"bonus":0,"closedDays":[0],"openTime":"11:00","closeTime":"21:00"}');db.closedDays=db.closedDays||[0];db.openTime=db.openTime||'11:00';db.closeTime=db.closeTime||'21:00';db.masters=db.masters||['Мастер студии','Мастер 2','Мастер 3'];db.transactions=db.transactions||[];db.inventory=db.inventory||[];db.certificates=db.certificates||[];db.requests=db.requests||[];db.notes=db.notes||{};db.serviceOverrides=db.serviceOverrides||{};db.settings=db.settings||{breakMin:20,bufferMin:15,interMasterWait:60};const $=x=>document.getElementById(x),rub=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+const DAYS=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+function localDate(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function phoneDigits(v){let d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d.length===10)d='7'+d;return d}
+function formatPhone(v){let raw=v.replace(/[^0-9+]/g,'');let digits=v.replace(/\D/g,'');if(!digits)return '';if(!digits.startsWith('7')&&!digits.startsWith('8')&&digits.length!==10)return raw;let d=phoneDigits(v).slice(0,11),a=d.slice(1),out='+7';if(a.length)out+=' ('+a.slice(0,3);if(a.length>=3)out+=')';if(a.length>3)out+=' '+a.slice(3,6);if(a.length>6)out+='-'+a.slice(6,8);if(a.length>8)out+='-'+a.slice(8,10);return out}
+function validPhone(v){return /^7\d{10}$/.test(phoneDigits(v))}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='account')renderAccount();if(id==='calendar')renderCalendar()}
+document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>go(x.dataset.tab));document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>go(x.dataset.go));
+function category(c){$('cats').classList.add('hide');$('detail').classList.remove('hide');$('catTitle').textContent=c;$('services').innerHTML=S.filter(x=>x[0]===c).map(x=>{let v=serviceData(x);return `<div class="card service"><div><b>${v[1]}</b><small>${v[3]?v[3]+' мин.':'Длительность уточняется'}</small></div><b class="price">${v[2]?rub(v[2]):'Бесплатно'}</b><button class="btn secondary" data-use="${S.indexOf(x)}">Записаться</button></div>`}).join('');document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{let x=S[+b.dataset.use];$('bc').value=x[0];fillServices(x[1]);go('booking')})}
+document.querySelectorAll('[data-cat]').forEach(x=>x.onclick=()=>category(x.dataset.cat));$('back').onclick=()=>{$('cats').classList.remove('hide');$('detail').classList.add('hide')};
+function fillServices(sel=''){$('bs').innerHTML='<option value="">Выберите услугу</option>'+S.filter(x=>x[0]===$('bc').value).map(x=>`<option>${x[1]}</option>`).join('');if(sel)$('bs').value=sel;price()}
+$('bc').onchange=()=>fillServices();$('bs').onchange=price;function current(){return S.find(x=>x[1]===$('bs').value)}function price(){let x=current();$('cost').textContent='Стоимость: '+(x?rub(x[2]):'—');$('deposit').textContent='Предоплата: '+(x?rub(Math.round(x[2]*.2)):'—')}
+function times(){let d=$('bd').value,day=d?new Date(d+'T12:00:00').getDay():0,opts='<option value="">Выберите время</option>';if(d&&!db.closedDays.includes(day)){let [oh,om]=db.openTime.split(':').map(Number),[ch,cm]=db.closeTime.split(':').map(Number);let start=oh*60+om,end=ch*60+cm;for(let t=start;t<end;t+=30){let h=Math.floor(t/60),m=t%60;opts+=`<option>${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}</option>`}}$('bt').innerHTML=opts}
+$('bd').min=localDate();$('bd').onchange=times;
+$('bp').addEventListener('input',e=>{let pos=e.target.selectionStart,old=e.target.value;e.target.value=formatPhone(old);try{e.target.setSelectionRange(e.target.value.length,e.target.value.length)}catch(_){}});$('bp').addEventListener('blur',e=>{if(e.target.value)e.target.value=formatPhone(e.target.value)});
+$('submit').onclick=()=>{let x=current(),name=$('bn').value.trim(),phone=$('bp').value.trim(),date=$('bd').value,time=$('bt').value;if(!x||!name||!phone||!date||!time){$('msg').textContent='Заполните услугу, имя, телефон, дату и время.';$('msg').classList.remove('hide');return}if(!validPhone(phone)){$('msg').textContent='Введите корректный российский номер: +7 (999) 999-99-99.';$('msg').classList.remove('hide');return}if(db.closedDays.includes(new Date(date+'T12:00:00').getDay())){$('msg').textContent='В выбранный день студия не работает. Выберите другой день.';$('msg').classList.remove('hide');return}db.items.push({id:Date.now(),category:x[0],service:x[1],price:x[2],duration:x[3],name,phone,date,time,master:$('bm').value,note:$('note').value,status:'Новая заявка'});persist();$('msg').textContent='Заявка сохранена в демонстрационном прототипе. Откройте кабинет владельца, чтобы увидеть её.';$('msg').classList.remove('hide')};
+function card(x,manage=false){return `<div class="card"><div class="row"><b>${x.service}</b><span class="status">${x.status}</span></div><p class="muted">${x.date} · ${x.time} · ${x.master}</p><p>${x.name} · ${x.phone}</p><b class="price">${rub(x.price)}</b>${manage?`<div class="actions"><button class="btn secondary" data-id="${x.id}" data-st="Подтверждена">Подтвердить</button><button class="btn secondary" data-id="${x.id}" data-st="Завершена">Завершить</button><button class="btn secondary" data-id="${x.id}" data-st="Отменена">Отменить</button></div>`:''}</div>`}
+function bind(){document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{let x=db.items.find(y=>y.id===+b.dataset.id);x.status=b.dataset.st;if(x.status==='Завершена'){let paid=db.transactions.filter(t=>t.type==='Оплата'&&t.bookingId===x.id).reduce((a,t)=>a+t.amount,0);if(paid>=x.price&&!x.bonusAccrued){let b=Math.floor(x.price*.05);db.bonus+=b;db.clientBonuses=db.clientBonuses||{};db.clientBonuses[x.phone]=(db.clientBonuses[x.phone]||0)+b;x.bonusAccrued=true;}}persist()})}
+function renderAccount(){let r=$('role').value;$('accTitle').textContent=r==='client'?'Кабинет клиента':r==='master'?'Кабинет мастера':'Кабинет владельца';['client','master','owner'].forEach(x=>$(x).classList.toggle('hide',x!==r));if(r==='client'){$('clientList').innerHTML=db.items.length?db.items.map(x=>card(x)).join():'Записей пока нет.';$('bonus').textContent=db.bonus+' бонусов'}if(r==='master'){let own=db.items.filter(x=>x.master==='Мастер студии');$('masterList').innerHTML=own.length?own.map(x=>card(x)).join():'Записей пока нет.';$('income').textContent=rub(own.filter(x=>x.status==='Завершена').reduce((a,x)=>a+x.price,0))}if(r==='owner'){$('ownerList').innerHTML=db.items.length?db.items.slice().reverse().map(x=>card(x,true)).join():'Заявок пока нет.';$('count').textContent=db.items.length;$('total').textContent=rub(db.items.reduce((a,x)=>a+x.price,0));bind()}}
+function renderScheduleSettings(){let root=$('daySettings');if(!root)return;root.innerHTML=DAYS.map((d,i)=>`<label style="display:flex;align-items:center;gap:8px;margin:8px 0;color:var(--ink)"><input type="checkbox" data-day="${i}" style="width:auto" ${db.closedDays.includes(i)?'checked':''}> Выходной: ${d}</label>`).join('');$('openTime').value=db.openTime;$('closeTime').value=db.closeTime}
+$('saveSchedule').onclick=()=>{let closed=[...document.querySelectorAll('[data-day]:checked')].map(x=>+x.dataset.day),open=$('openTime').value,close=$('closeTime').value;if(!open||!close||open>=close){$('scheduleMsg').textContent='Время окончания должно быть позже времени начала.';$('scheduleMsg').classList.remove('hide');return}if(closed.length===7){$('scheduleMsg').textContent='Нельзя назначить выходными все семь дней.';$('scheduleMsg').classList.remove('hide');return}db.closedDays=closed;db.openTime=open;db.closeTime=close;persist();renderScheduleSettings();$('scheduleMsg').textContent='График сохранён. Новые выходные применяются к онлайн-записи.';$('scheduleMsg').classList.remove('hide');times()};
+const oldRenderAccount=renderAccount;renderAccount=function(){oldRenderAccount();if($('role').value==='owner')renderScheduleSettings()};
+$('role').onchange=renderAccount;$('clear').onclick=()=>{if(confirm('Очистить тестовые данные на этом устройстве?')){db={items:[],bonus:0,closedDays:[0],openTime:'11:00',closeTime:'21:00',masters:['Мастер студии','Мастер 2','Мастер 3'],transactions:[],inventory:[],certificates:[],requests:[],notes:{},serviceOverrides:{},settings:{breakMin:20,bufferMin:15,interMasterWait:60}};persist()}}
+function renderCalendar(){let d=$('cd').value||localDate();$('cd').value=d;let day=new Date(d+'T12:00:00').getDay();$('scheduleSummary').textContent='Рабочее время: '+db.openTime+'–'+db.closeTime+'. Выходные: '+(db.closedDays.length?db.closedDays.map(x=>DAYS[x]).join(', '):'нет')+'. Перерыв 20 минут, буфер между записями 15 минут.';let a=db.items.filter(x=>x.date===d);$('calList').innerHTML=db.closedDays.includes(day)?'<div class="notice">На эту дату установлен выходной.</div>':(a.length?a.map(x=>card(x)).join():'<div class="empty">На эту дату записей нет.</div>')}
+$('cd').min=localDate();$('cd').onchange=renderCalendar;function render(){let x=db.items.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];$('next').textContent=x?x.date+' · '+x.time+' · '+x.service:'Записей пока нет.';renderCalendar();if(!$('account').classList.contains('hide'))renderAccount()}
+// Расширенные локальные модули v3. Это офлайн-учёт, не серверная система.
+function serviceData(x){let o=db.serviceOverrides[x[1]]||{};return [x[0],x[1],o.price??x[2],o.duration??x[3]]}
+function refreshMasters(){let active=db.masters.filter(m=>m.status!=='Заблокирован');$('bm').innerHTML=active.map(m=>`<option>${m.name||m}</option>`).join('');$('mastersList').innerHTML=db.masters.map((m,i)=>`<div class="mini">${m.name||m} — ${m.status||'Активен'} <button class="btn secondary" data-master="${i}">Заблокировать / активировать</button></div>`).join('');document.querySelectorAll('[data-master]').forEach(b=>b.onclick=()=>{let m=db.masters[+b.dataset.master];m.status=m.status==='Заблокирован'?'Активен':'Заблокирован';persist();refreshMasters()})}
+function refreshModuleSelects(){let list=db.items.map(x=>`<option value="${x.id}">${x.date} ${x.time} · ${x.name} · ${x.service}</option>`).join();['payBooking','requestBooking','refundBooking','clientRequestBooking'].forEach(id=>$(id).innerHTML=list||'<option value="">Нет записей</option>');$('editService').innerHTML=S.map(x=>`<option>${x[1]}</option>`).join();$('useMaterial').innerHTML=db.inventory.map((x,i)=>`<option value="${i}">${x.name} (${x.qty} ${x.unit})</option>`).join()}
+function renderModules(){refreshMasters();refreshModuleSelects();let x=S.find(a=>a[1]===$('editService').value)||S[0],ov=db.serviceOverrides[x[1]]||{};$('editPrice').value=ov.price??x[2];$('editDuration').value=ov.duration??x[3];$('paymentsList').innerHTML=db.transactions.slice().reverse().map(t=>`<div class="mini">${t.date} · ${t.type} · ${t.amount} ₽ · ${t.method||''}</div>`).join('')||'Операций пока нет';$('certList').innerHTML=db.certificates.map(c=>`<div class="mini">${c.code}: ${c.amount} ₽ · ${c.status}</div>`).join('');$('stockList').innerHTML=db.inventory.map(m=>`<div class="mini">${m.name}: ${m.qty} ${m.unit} · ${m.cost} ₽/ед.</div>`).join('')||'Склад пуст';$('requestsList').innerHTML=db.requests.map(r=>`<div class="mini">${r.type}: ${r.booking} · ${r.text} · ${r.status} <button class="btn secondary" data-request="${r.id}">Одобрить</button> <button class="btn secondary" data-reject="${r.id}">Отклонить</button></div>`).join('')||'Запросов нет';document.querySelectorAll('[data-request]').forEach(b=>b.onclick=()=>{let r=db.requests.find(z=>z.id==b.dataset.request);r.status='Одобрен владельцем';db.items.find(z=>z.id===r.bookingId).status=r.type==='Отмена'?'Отменена владельцем':'Ожидает согласования новой даты';persist()});document.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>{let r=db.requests.find(z=>z.id==b.dataset.reject);r.status='Отклонён владельцем';persist()});$('notesList').innerHTML=Object.entries(db.notes).map(([k,v])=>`<div class="mini">${k}: ${v}</div>`).join('')||'Заметок нет';$('reportBookings').textContent=db.items.length;$('reportPaid').textContent=rub(db.transactions.filter(t=>t.type==='Оплата').reduce((a,t)=>a+t.amount,0));$('reportStock').textContent=rub(db.transactions.filter(t=>t.type==='Расход материалов').reduce((a,t)=>a+t.amount,0));$('breakSetting').value=db.settings.breakMin;$('bufferSetting').value=db.settings.bufferMin;$('waitSetting').value=db.settings.interMasterWait}
+$('addMaster').onclick=()=>{let n=$('newMaster').value.trim();if(!n)return alert('Введите имя мастера');if(db.masters.length>=10)return alert('Максимум 10 мастеров');db.masters.push({name:n,status:$('masterStatus').value});$('newMaster').value='';persist();renderModules()};
+$('editService').onchange=()=>{let x=S.find(a=>a[1]===$('editService').value),o=db.serviceOverrides[x[1]]||{};$('editPrice').value=o.price??x[2];$('editDuration').value=o.duration??x[3]};
+$('saveService').onclick=()=>{let n=$('editService').value,p=Number($('editPrice').value),d=Number($('editDuration').value);if(!Number.isFinite(p)||p<0||!Number.isFinite(d)||d<0)return alert('Проверьте цену и длительность');db.serviceOverrides[n]={price:p,duration:d,changedAt:new Date().toISOString()};$('serviceMsg').textContent='Настройки сохранены для новых заявок.';$('serviceMsg').classList.remove('hide');persist()};
+$('addPayment').onclick=()=>{let id=Number($('payBooking').value),b=db.items.find(x=>x.id===id),a=Number($('payAmount').value);if(!b||!Number.isFinite(a)||a<=0)return alert('Выберите запись и укажите сумму');db.transactions.push({id:Date.now(),type:'Оплата',bookingId:id,amount:a,method:$('payMethod').value,master:b.master,client:b.phone,date:new Date().toLocaleString('ru-RU')});b.paid=(b.paid||0)+a;if(b.status==='Завершена'&&b.paid>=b.price&&!b.bonusAccrued){let bonus=Math.floor(b.price*.05);db.bonus+=bonus;db.clientBonuses=db.clientBonuses||{};db.clientBonuses[b.phone]=(db.clientBonuses[b.phone]||0)+bonus;b.bonusAccrued=true;}persist();renderModules()};
+$('adjustBonus').onclick=()=>{let p=phoneDigits($('bonusPhone').value),d=Number($('bonusDelta').value);if(!/^7\d{10}$/.test(p)||!Number.isFinite(d))return alert('Введите корректный телефон и число бонусов');db.clientBonuses=db.clientBonuses||{};db.clientBonuses[p]=(db.clientBonuses[p]||0)+d;db.transactions.push({type:'Корректировка бонусов',amount:d,client:p,date:new Date().toLocaleString('ru-RU')});persist();alert('Тестовый баланс: '+db.clientBonuses[p])};
+$('addCert').onclick=()=>{let a=Number($('certAmount').value),c=$('certCode').value.trim();if(a<=0||!c)return alert('Укажите сумму и код');if(db.certificates.some(x=>x.code===c))return alert('Такой код уже существует');db.certificates.push({code:c,amount:a,status:'Активен',createdAt:new Date().toISOString()});persist();renderModules()};
+$('addMaterial').onclick=()=>{let n=$('matName').value.trim(),q=Number($('matQty').value),u=$('matUnit').value.trim()||'шт',c=Number($('matCost').value);if(!n||q<=0||c<0)return alert('Проверьте материал, количество и цену');let m=db.inventory.find(x=>x.name.toLowerCase()===n.toLowerCase());if(m)m.qty+=q;else db.inventory.push({name:n,qty:q,unit:u,cost:c});persist();renderModules()};
+$('useMat').onclick=()=>{let i=Number($('useMaterial').value),q=Number($('useQty').value),m=db.inventory[i];if(!m||q<=0)return alert('Выберите материал и количество');let source=$('useSource').value;if(source==='Склад студии'&&m.qty<q)return alert('Недостаточно материала на складе');if(source==='Склад студии')m.qty-=q;db.transactions.push({type:'Расход материалов',amount:source==='Склад студии'?q*m.cost:0,material:m.name,qty:q,source,date:new Date().toLocaleString('ru-RU')});persist();renderModules()};
+$('addRequest').onclick=()=>{let id=Number($('requestBooking').value),b=db.items.find(x=>x.id===id);if(!b)return alert('Сначала нужна запись');db.requests.push({id:Date.now(),bookingId:id,booking:b.date+' '+b.time+' '+b.service,type:$('requestType').value,text:$('requestText').value.trim(),status:'Ожидает решения'});persist();renderModules()};
+$('saveNote').onclick=()=>{let p=phoneDigits($('notePhone').value),v=$('clientNote').value.trim();if(!/^7\d{10}$/.test(p)||!v)return alert('Укажите корректный телефон и заметку');db.notes[p]=v;persist();renderModules()};
+$('saveSettings').onclick=()=>{db.settings={breakMin:Math.max(0,Number($('breakSetting').value)),bufferMin:Math.max(0,Number($('bufferSetting').value)),interMasterWait:Math.max(0,Number($('waitSetting').value))};persist();alert('Параметры сохранены локально')};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='svetlaya-studio-backup.json';a.click();URL.revokeObjectURL(url)};
+const _renderAccount=renderAccount;renderAccount=function(){_renderAccount();if($('role').value==='owner')renderModules()};
+// Пересчёт стоимости с индивидуальными настройками каталога
+const _current=current;current=function(){let x=S.find(z=>z[1]===$('bs').value);return x?serviceData(x):undefined};
+// Не допускаем конфликтов одной и той же записи по времени в пределах мастера.
+const _submit=$('submit').onclick;$('submit').onclick=()=>{let date=$('bd').value,time=$('bt').value,master=$('bm').value,x=current();if(date&&time&&db.items.some(z=>z.date===date&&z.time===time&&z.master===master&&z.status!=='Отменена'&&z.status!=='Отменена владельцем')){ $('msg').textContent='У этого мастера уже есть запись на выбранное время. Выберите другое время.';$('msg').classList.remove('hide');return }_submit()};
+const _times=times;times=function(){_times();let date=$('bd').value,master=$('bm').value,x=current(),dur=x?.[3]||60,buffer=Number(db.settings.bufferMin??15),[oh,om]=db.openTime.split(':').map(Number),[ch,cm]=db.closeTime.split(':').map(Number),close=ch*60+cm;[...$('bt').options].forEach(o=>{if(!o.value)return;let [h,m]=o.value.split(':').map(Number),start=h*60+m,end=start+dur+buffer;if(end>close){o.disabled=true;return}let conflict=db.items.some(z=>{if(z.date!==date||z.master!==master||['Отменена','Отменена владельцем'].includes(z.status))return false;let [zh,zm]=z.time.split(':').map(Number),zs=zh*60+zm,ze=zs+(z.duration||60)+buffer;return start<ze&&end>zs});if(conflict)o.disabled=true})};$('bs').onchange=()=>{price();times()};$('bm').onchange=times;
+const _price=price;price=function(){let x=current(),p=phoneDigits($('bp').value||''),visits=db.items.filter(z=>z.phone===p&&z.status==='Завершена').length,rate=visits>=3?.10:.20;$('cost').textContent='Стоимость: '+(x?rub(x[2]):'—');$('deposit').textContent='Предоплата: '+(x?rub(Math.round(x[2]*rate))+' ('+(rate*100)+'%)':'—')};$('bp').addEventListener('input',()=>price());
+$('addRefund').onclick=()=>{let id=Number($('refundBooking').value),b=db.items.find(x=>x.id===id),amount=Number($('refundAmount').value),paid=db.transactions.filter(t=>t.type==='Оплата'&&t.bookingId===id).reduce((a,t)=>a+t.amount,0),already=db.transactions.filter(t=>t.type==='Возврат'&&t.bookingId===id).reduce((a,t)=>a+t.amount,0);if(!b||amount<=0||amount>paid-already)return alert('Сумма возврата должна быть больше нуля и не превышать остаток фактически учтённых оплат');let source=db.transactions.filter(t=>t.type==='Оплата'&&t.bookingId===id).map(t=>{let refunded=db.transactions.filter(z=>z.type==='Возврат'&&z.bookingId===id&&z.sourcePaymentId===t.id).reduce((a,z)=>a+z.amount,0);return {payment:t,available:Math.max(0,Math.round((t.amount-refunded)*100))}}).filter(x=>x.available>0),totalAvail=source.reduce((a,x)=>a+x.available,0),target=Math.round(amount*100);if(target>totalAvail)return alert('Сумма превышает остаток исходных оплат');let alloc=source.map(x=>({payment:x.payment,cents:Math.floor(target*x.available/totalAvail),fraction:(target*x.available/totalAvail)%1})),left=target-alloc.reduce((a,x)=>a+x.cents,0);alloc.sort((a,b)=>b.fraction-a.fraction);for(let i=0;i<left;i++)alloc[i%alloc.length].cents++;alloc.filter(x=>x.cents>0).forEach(x=>db.transactions.push({id:Date.now()+Math.random(),type:'Возврат',bookingId:id,amount:x.cents/100,method:x.payment.method,sourcePaymentId:x.payment.id,client:b.phone,date:new Date().toLocaleString('ru-RU')}));persist();renderModules();alert('Возврат записан в демо-истории пропорционально остаткам исходных оплат. Деньги фактически не возвращались.')};
+$('clientRequestSend').onclick=()=>{let phone=phoneDigits($('clientRequestPhone').value),id=Number($('clientRequestBooking').value),b=db.items.find(x=>x.id===id);if(!/^7\d{10}$/.test(phone)||!b||b.phone!==phone)return alert('Проверьте телефон и выберите свою запись');db.requests.push({id:Date.now(),bookingId:id,booking:b.date+' '+b.time+' '+b.service,type:$('clientRequestType').value,text:$('clientRequestText').value.trim(),status:'Ожидает решения'});persist();alert('Запрос отправлен в локальный список владельца.');};
+refreshMasters();
+
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script></body></html>
